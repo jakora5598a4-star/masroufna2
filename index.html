@@ -35,7 +35,17 @@ input,select,textarea{border-radius:12px;min-height:43px}
 .grid2{gap:15px}th,td{padding:13px 11px}th{font-size:12px}td{font-size:13px}
 .tablewrap{border:1px solid var(--line);border-radius:14px}
 table{min-width:600px}tr:last-child td{border-bottom:0}
-.palette-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.palette-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.palette-choice{min-height:76px;border-radius:16px;padding:12px;display:flex;align-items:center;gap:11px;text-align:right;position:relative;transition:border-color .18s,transform .18s,background .18s}
+.palette-choice:hover{transform:translateY(-2px)}
+.palette-preview{display:flex;gap:4px;flex:0 0 auto;padding:5px;border-radius:11px;background:var(--bg);border:1px solid var(--line)}
+.palette-preview i{display:block;width:19px;height:35px;border-radius:6px}
+.palette-info{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.palette-info strong{font-size:13px;color:var(--text)}
+.palette-info small{font-size:11px;color:var(--muted);font-weight:400}
+.palette-check{width:23px;height:23px;flex:0 0 23px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--gold);font-weight:bold}
+.palette-choice.selected .palette-check{background:var(--gold);color:var(--bg)}
+@media(max-width:520px){.palette-grid{grid-template-columns:1fr}.palette-choice{min-height:72px}}
 .palette-choice{min-height:52px;border-radius:13px;padding:11px 13px;font-weight:600}
 .palette-dots i{width:17px;height:17px;border:1px solid rgba(255,255,255,.18)}
 .palette-choice.selected{outline:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--panel2))}
@@ -61,19 +71,19 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const sb=createClient('https://epwnugyfskiqbrcgdlxi.supabase.co','sb_publishable_h0VuArqGHFCmhspRxfBhJw_flpOJjMx');
 let user=null,members=[],txs=[],splits=[],settles=[],settings={currency:'TRY',theme:'dark'},page='dashboard';
 const palettes={
- midnight:{name:'كحلي وشامبين',swatches:['#172235','#cdb58b','#0e1726'],dark:['#0e1726','#172235','#223149','#d7bd91','#f4f1ea','#b7c0cd','#34445b'],light:['#f3f4f6','#ffffff','#e9edf2','#9b7847','#202b3b','#697586','#d9dfe7']},
- sage:{name:'أخضر سيج ونحاسي',swatches:['#203a35','#c58c68','#142722'],dark:['#142722','#203a35','#2c4b43','#d5a17d','#f1f3ec','#b9c9bf','#3c5d53'],light:['#f1f4ef','#ffffff','#e5ece5','#986b4e','#25372f','#718078','#d6e0d7']},
- sand:{name:'بني القهوة والعاجي',swatches:['#43372c','#dfbd8d','#2a211b'],dark:['#2a211b','#43372c','#59483a','#dfbd8d','#f6efe4','#c9bcae','#6b5949'],light:['#f7f1e8','#fffdf9','#eee3d4','#9b7044','#382d24','#817365','#e0d3c3']},
- berry:{name:'برقوقي ووردي غباري',swatches:['#3c2b43','#d6a9c7','#251b2b'],dark:['#251b2b','#3c2b43','#513a59','#d6a9c7','#f7f0f6','#c9b9ca','#654d6d'],light:['#f6eff5','#ffffff','#eee2ed','#966782','#382a3b','#817184','#dfd1df']},
- slate:{name:'أزرق رمادي ونعناعي',swatches:['#293945','#9fc5c3','#192630'],dark:['#192630','#293945','#354956','#9fc5c3','#f0f5f5','#b9c9cd','#4a606b'],light:['#eff4f5','#ffffff','#e3ecee','#527f80','#253640','#6f8187','#d3dfe2']},
- clay:{name:'طيني ومرجاني هادئ',swatches:['#4b332e','#e5a982','#2f211e'],dark:['#2f211e','#4b332e','#61443b','#e5a982','#fff3ec','#d3bdb3','#76564b'],light:['#fff2eb','#ffffff','#f5e4da','#b36d4d','#3d2b27','#8b746b','#e8d3c8']}
+ emerald:{name:'زمردي ملكي',desc:'أخضر عميق مع ذهبي فاخر',swatches:['#123c32','#d6b56d','#081f1a'],dark:['#081f1a','#123c32','#1c4a3d','#d6b56d','#f4f2e9','#b8c9bf','#315d50'],light:['#f1f5ef','#ffffff','#e4eee6','#9b793b','#20372e','#718078','#d2e0d6']},
+ whatsapp:{name:'أخضر واتساب',desc:'أخضر حيوي ومريح للعين',swatches:['#075e54','#25d366','#e9f5ee'],dark:['#071f1b','#103b32','#174d40','#25d366','#f1f7f3','#b6cec3','#286354'],light:['#eef7f1','#ffffff','#dff1e5','#16865b','#18382b','#6a8174','#cfe3d6']},
+ telegram:{name:'أزرق تيليجرام',desc:'أزرق سماوي نظيف وحديث',swatches:['#229ed9','#75c8ee','#102b40'],dark:['#0c2232','#15364c','#1c4962','#49b5e8','#f0f7fb','#b6cbd8','#31566d'],light:['#eef7fc','#ffffff','#e0f1fa','#168bc4','#19384c','#6c8493','#cfe4ef']},
+ telegramplus:{name:'تيليجرام بلس',desc:'نيلي وبنفسجي بلمسة تقنية',swatches:['#353b78','#8b7cf6','#171b38'],dark:['#171a35','#252b55','#343c70','#9b8cff','#f3f1ff','#c2c0dc','#4a4f85'],light:['#f2f1fc','#ffffff','#e7e5fa','#6656c8','#292747','#77738f','#d8d5f0']},
+ ocean:{name:'أزرق المحيط',desc:'كحلي وتركواز بطابع احترافي',swatches:['#142b45','#43c6c5','#0b192a'],dark:['#0b192a','#142b45','#203e5d','#43c6c5','#eff8f8','#b7cbcf','#34566b'],light:['#eff6f7','#ffffff','#e1edef','#287f85','#203744','#70858b','#d0e0e3']},
+ graphite:{name:'فحمي وشامبين',desc:'أسود أنيق ولمعة ذهبية هادئة',swatches:['#24272d','#c6a66b','#111317'],dark:['#111317','#24272d','#343942','#c6a66b','#f4f1e9','#b9bbc1','#454a53'],light:['#f3f2ef','#ffffff','#e9e6df','#9a7846','#282a2d','#777873','#d9d6ce']}
 };
 let appearance={palette:'midnight'};
 function appearanceKey(){return 'masroofna-appearance-'+(user?.id||'guest')}
 function loadAppearance(){try{appearance={...appearance,...JSON.parse(localStorage.getItem(appearanceKey())||'{}')};if(!palettes[appearance.palette])appearance.palette='midnight'}catch{appearance={palette:'midnight'}}}
 function saveAppearance(){try{localStorage.setItem(appearanceKey(),JSON.stringify(appearance))}catch{}}
 function applyPalette(){const p=palettes[appearance.palette]||palettes.midnight,vals=settings.theme==='light'?p.light:p.dark,keys=['--bg','--panel','--panel2','--gold','--text','--muted','--line'];keys.forEach((k,i)=>document.body.style.setProperty(k,vals[i]));document.body.style.setProperty('--red',settings.theme==='light'?'#b6535d':'#e18c91');document.body.style.setProperty('--green',settings.theme==='light'?'#347b5c':'#80c5a0');document.body.style.background=settings.theme==='light'?vals[0]:`radial-gradient(ellipse at top right,${vals[1]},transparent 52%),linear-gradient(145deg,${vals[0]},${vals[2]})`}
-function renderAppearanceChoices(){const p=$('paletteChoices');if(!p)return;p.innerHTML=Object.entries(palettes).map(([id,x])=>'<button type="button" class="palette-choice '+(appearance.palette===id?'selected':'')+'" data-palette="'+id+'"><span class="palette-dots">'+x.swatches.map(v=>'<i style="background:'+v+'"></i>').join('')+'</span><span>'+x.name+'</span></button>').join('');document.querySelectorAll('[data-palette]').forEach(b=>b.onclick=()=>{appearance.palette=b.dataset.palette;saveAppearance();applyPalette();renderAppearanceChoices()})}
+function renderAppearanceChoices(){const p=$('paletteChoices');if(!p)return;p.innerHTML=Object.entries(palettes).map(([id,x])=>'<button type="button" class="palette-choice '+(appearance.palette===id?'selected':'')+'" data-palette="'+id+'"><span class="palette-preview"><i style="background:'+x.swatches[0]+'"></i><i style="background:'+x.swatches[1]+'"></i><i style="background:'+x.swatches[2]+'"></i></span><span class="palette-info"><strong>'+x.name+'</strong><small>'+x.desc+'</small></span><span class="palette-check">'+(appearance.palette===id?'✓':'')+'</span></button>').join('');document.querySelectorAll('[data-palette]').forEach(b=>b.onclick=()=>{appearance.palette=b.dataset.palette;saveAppearance();applyPalette();renderAppearanceChoices()})}
 
 
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10), money=n=>new Intl.NumberFormat('ar',{maximumFractionDigits:2}).format(Number(n||0))+' '+({TRY:'₺',SYP:'ل.س',USD:'$'}[settings.currency]||settings.currency);
