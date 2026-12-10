@@ -127,7 +127,7 @@ $('memberCodeLoginForm').onsubmit=async e=>{
  e.preventDefault();
  if(memberLoginBusy)return;
  memberLoginBusy=true;
- const form=e.currentTarget,btn=form.querySelector('button[type="submit"]'),oldLabel=btn.textContent;
+ const form=e.currentTarget,btn=form.querySelector('button'),oldLabel=btn.textContent;
  btn.disabled=true;btn.textContent='جارٍ التحقق من الرمز...';$('loginMsg').classList.add('hidden');
  try{
   const code=$('memberAccessCode').value.trim().toUpperCase();
